@@ -108,8 +108,24 @@ document.getElementById('pick')?.addEventListener('change', e => {
   document.querySelectorAll('.week td').forEach(td => td.classList.toggle('dim', !!e.target.value && !td.textContent.includes(e.target.value)));
 });
 
-// 跑馬燈暫停
-{
-  const b = document.getElementById('pause');
-  b?.addEventListener('click', () => { b.textContent = b.parentElement.classList.toggle('still') ? '播放' : '暫停'; });
+// 捲動淡入：只處理還沒進畫面的區塊；沒有 JavaScript 或設定減少動態時，內容直接顯示
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const io = new IntersectionObserver(list => list.forEach(({ target: t, isIntersecting }) => {
+    if (!isIntersecting) return;
+    io.unobserve(t);
+    if (t.matches('.week')) return t.classList.add('drawn');
+    // 快速滑過、已經在上方的區塊直接顯示
+    document.querySelectorAll('.fx:not(.seen)').forEach(x => { if (x !== t && x.getBoundingClientRect().bottom < 0) { io.unobserve(x); x.classList.remove('fx'); } });
+    t.classList.add('seen');
+    t.addEventListener('transitionend', () => { t.classList.remove('fx', 'seen'); t.style.removeProperty('--d'); }, { once: true });
+  }), { rootMargin: '0px 0px -8% 0px' });
+  const blocks = '.sec > h2, .sec > .scroll, .split:not(.flip) > div h2, .flip > div:not(.shot) > *, .shot img, .items div, .news li, .duo > div > p, .duo > img, .docs > div, .posts > article, .prose > *';
+  document.querySelectorAll(blocks).forEach(el => {
+    if (el.closest('details, dialog') || el.getBoundingClientRect().top < innerHeight) return;
+    const same = [...el.parentElement.children].filter(x => x.matches(blocks));
+    el.style.setProperty('--d', Math.min(same.indexOf(el), 6) * .08 + 's');
+    el.classList.add('fx');
+    io.observe(el);
+  });
+  document.querySelectorAll('.week').forEach(w => { w.classList.add('wait'); io.observe(w); });
 }
