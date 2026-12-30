@@ -3,50 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>關於診所｜青禾家庭醫學科診所</title>
-<meta name="description" content="醫師學經歷、常見問題與交通方式。">
+<title>醫師介紹｜青禾家庭醫學科診所</title>
+<meta name="description" content="林予安醫師、陳以恆醫師的看診時間與學經歷。">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap">
 <link rel="stylesheet" href="../css/site.css">
 </head>
-<body>
+<body class="has-side">
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="top"><div class="in">
   <a class="brand" href="../index.html">青禾<small>家庭醫學科診所</small></a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+  <input class="menu" type="checkbox" id="menu" aria-label="開啟選單" aria-controls="nav">
+  <label class="burger" for="menu" aria-hidden="true">選單</label>
   <nav id="nav" aria-label="主要導覽">
+    <label class="shut" for="menu" aria-hidden="true">關閉</label>
     <a href="news.html">最新公告</a>
-    <a href="../index.html#schedule">門診時間</a>
-    <div class="drop"><button type="button" aria-expanded="false">看診項目</button><div class="sub"><a href="../index.html#general">一般門診</a><a href="../index.html#chronic">慢性病追蹤</a><a href="../index.html#prevention">健檢與報告說明</a><a href="../index.html#vaccination">疫苗諮詢</a><a href="../index.html#lifestyle">體重與睡眠</a><a href="../index.html#integrated">多科用藥整理</a></div></div>
-    <div class="drop"><button type="button" aria-expanded="false">就診須知</button><div class="sub"><a href="../index.html#rules">掛號與費用</a><a href="slip.html">看診單</a><a href="clinic.html#faq">常見問題</a></div></div>
-    <div class="drop"><button type="button" aria-expanded="false">關於診所</button><div class="sub"><a href="clinic.html#doctors">醫師介紹</a><a href="clinic.html#visit">交通與停車</a></div></div>
+    <a href="schedule.html">門診時間</a>
+    <div class="drop"><button type="button" aria-expanded="false">看診項目</button><div class="sub"><a href="general.html">一般門診</a><a href="chronic.html">慢性病追蹤</a><a href="prevention.html">健檢與報告說明</a><a href="vaccination.html">疫苗諮詢</a><a href="lifestyle.html">體重與睡眠</a><a href="integrated.html">多科用藥整理</a></div></div>
+    <div class="drop"><button type="button" aria-expanded="false">就診須知</button><div class="sub"><a href="guide.html">掛號與費用</a><a href="slip.html">看診單</a><a href="faq.html">常見問題</a></div></div>
+    <div class="drop"><button type="button" aria-expanded="false">關於診所</button><div class="sub"><a href="clinic.html" aria-current="page">醫師介紹</a><a href="visit.html">交通與停車</a></div></div>
     <div class="drop"><button type="button" aria-expanded="false">健康衛教</button><div class="sub"><a href="health.html">全部文章</a><a href="health.html?category=預防保健">預防保健</a><a href="health.html?category=慢性病管理">慢性病管理</a><a href="health.html?category=生活健康">生活健康</a></div></div>
     <a class="go" href="appointment.html">線上預約</a>
   </nav>
+  <label class="scrim" for="menu" aria-hidden="true"></label>
 </div></header>
 <main id="main">
-<div class="title"><h1>關於診所</h1></div>
-<div class="in side">
-<nav aria-label="本頁內容"><h2>關於診所</h2><ul><li><a href="#doctors">醫師介紹</a></li><li><a href="#visit">交通與停車</a></li><li><a href="#faq">常見問題</a></li></ul></nav>
-<div class="posts">
-<section id="doctors"><h2>醫師介紹</h2><h3>林予安 醫師</h3><p>主要看高血壓、糖尿病和高血脂的長期追蹤，也幫忙看健檢報告。第一次來請帶藥袋和最近的抽血報告。</p><table class="info"><tbody><tr><th>看診時間</th><td>週一、三、五上午，週二、四下午</td></tr><tr><th>專長</th><td>三高追蹤、健檢報告、用藥整理</td></tr><tr><th>學歷</th><td>晴川醫學大學醫學系畢業</td></tr><tr><th>經歷</th><td>禾安綜合醫院家醫科 總醫師<br>青田社區醫院家醫科 主治醫師</td></tr></tbody></table><h3>陳以恆 醫師</h3><p>感冒、腸胃不舒服，或是要打疫苗、出國前想問的事，都可以掛陳醫師。週六下午固定由陳醫師看診。</p><table class="info"><tbody><tr><th>看診時間</th><td>週二、四上午，週一、三、五、六下午</td></tr><tr><th>專長</th><td>一般疾病、疫苗、出國前諮詢</td></tr><tr><th>學歷</th><td>禾原醫學大學醫學系畢業</td></tr><tr><th>經歷</th><td>晴川醫院家醫科 住院醫師<br>禾安綜合醫院家醫科 主治醫師</td></tr></tbody></table></section>
-<section id="visit"><h2>交通與停車</h2><img src="../images/map.svg" width="800" height="520" alt="示意地圖：診所在光庭路 18 號，介於禾風街與青田街之間。從捷運青禾站 1 號出口沿禾風街走到光庭路口即達，附近有光庭路口公車站與停車場。"><table class="info"><tbody><tr><th>地址</th><td>台北市青禾區光庭路 18 號</td></tr><tr><th>捷運</th><td>青禾站 1 號出口，沿禾風街走約 5 分鐘</td></tr><tr><th>公車</th><td>「光庭路口」站下車</td></tr><tr><th>停車</th><td>診所沒有停車位，可停青田街旁停車場</td></tr><tr><th>電話</th><td><a href="tel:0223456789">02-2345-6789</a></td></tr></tbody></table></section>
-<section id="faq" class="faq"><h2>常見問題</h2>
-  <details open><summary>第一次來要帶什麼？</summary><p>健保卡、正在吃的藥（連藥袋），有檢查報告也帶來。想問的事可以先寫在<a href="slip.html">看診單</a>上。</p></details>
-  <details><summary>家醫科可以看什麼？</summary><p>感冒、腸胃不舒服、三高、健檢、疫苗都可以看。需要看其他專科時，醫師會幫你轉診。</p></details>
-  <details><summary>要固定看同一位醫師嗎？</summary><p>一般感冒不用。有慢性病的人建議固定，用藥和檢查數字比較好前後對照。</p></details>
-  <details><summary>看診單的內容，診所看得到嗎？</summary><p>看不到。內容只存在你填寫的那台手機或電腦，14 天沒修改就自動刪除。用公用電腦寫的話，離開前記得按「清除」。</p></details>
-  <details><summary>線上預約會真的送出嗎？</summary><p>不會。這是作品示範，不會送出或保存你填的資料。</p></details></section>
-</div></div>
+<div class="title"><h1>醫師介紹</h1></div>
+<div class="in with-side"><aside class="sidebar"><nav aria-label="關於診所"><h2>關於診所</h2><ul><li><a href="clinic.html" aria-current="page">醫師介紹</a></li><li><a href="visit.html">交通與停車</a></li></ul></nav><section class="contact"><h2>聯絡診所</h2><p><a class="tel" href="tel:0223456789">02-2345-6789</a></p><p>台北市青禾區光庭路 18 號<br><a href="visit.html">交通與停車</a></p><p>週一至週五 09:00–12:00、14:00–18:00<br>週六 14:00–18:00</p></section></aside>
+<div class="content"><div class="in people"><section class="docs"><div><h2>林予安<small>醫師</small></h2><div><p>主要看高血壓、糖尿病和高血脂的長期追蹤，也幫忙看健檢報告。第一次來請帶藥袋和最近的抽血報告。</p><table class="info"><tbody><tr><th>看診時間</th><td>週一、三、五上午，週二、四下午</td></tr><tr><th>專長</th><td>三高追蹤、健檢報告、用藥整理</td></tr><tr><th>學歷</th><td>晴川醫學大學醫學系畢業</td></tr><tr><th>經歷</th><td>禾安綜合醫院家醫科 總醫師<br>青田社區醫院家醫科 主治醫師</td></tr></tbody></table><p><a href="schedule.html">看門診時間</a></p></div></div></section><section class="docs"><div><h2>陳以恆<small>醫師</small></h2><div><p>感冒、腸胃不舒服，或是要打疫苗、出國前想問的事，都可以掛陳醫師。週六下午固定由陳醫師看診。</p><table class="info"><tbody><tr><th>看診時間</th><td>週二、四上午，週一、三、五、六下午</td></tr><tr><th>專長</th><td>一般疾病、疫苗、出國前諮詢</td></tr><tr><th>學歷</th><td>禾原醫學大學醫學系畢業</td></tr><tr><th>經歷</th><td>晴川醫院家醫科 住院醫師<br>禾安綜合醫院家醫科 主治醫師</td></tr></tbody></table><p><a href="schedule.html">看門診時間</a></p></div></div></section></div></div></div>
+<section class="contact contact-end"><div class="in"><h2>聯絡診所</h2><p><a class="tel" href="tel:0223456789">02-2345-6789</a></p><p>台北市青禾區光庭路 18 號<br><a href="visit.html">交通與停車</a></p><p>週一至週五 09:00–12:00、14:00–18:00<br>週六 14:00–18:00</p></div></section>
 </main>
 <footer class="foot"><div class="in">
   <div><b>青禾家庭醫學科診所</b>台北市青禾區光庭路 18 號<br>電話 <a href="tel:0223456789">02-2345-6789</a></div>
   <div>週一至週五 09:00–12:00、14:00–18:00<br>週六 14:00–18:00<br>週日及國定假日休診</div>
   <p>本網站為個人作品，診所、醫師、地址與電話皆為虛構，無法實際掛號。</p>
 </div></footer>
-<nav class="quick" aria-label="快捷功能"><a href="../index.html#schedule">門診時間</a><a href="appointment.html">預約</a><a href="slip.html">看診單</a><a href="tel:0223456789">打電話</a></nav>
+<nav class="quick" aria-label="快捷功能"><a href="schedule.html">門診時間</a><a href="appointment.html">預約</a><a href="slip.html">看診單</a><a href="tel:0223456789">打電話</a></nav>
 <script src="../js/data.js"></script>
 <script src="../js/site.js"></script>
 

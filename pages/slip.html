@@ -15,21 +15,24 @@
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="top"><div class="in">
   <a class="brand" href="../index.html">青禾<small>家庭醫學科診所</small></a>
-  <button class="burger" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+  <input class="menu" type="checkbox" id="menu" aria-label="開啟選單" aria-controls="nav">
+  <label class="burger" for="menu" aria-hidden="true">選單</label>
   <nav id="nav" aria-label="主要導覽">
+    <label class="shut" for="menu" aria-hidden="true">關閉</label>
     <a href="news.html">最新公告</a>
-    <a href="../index.html#schedule">門診時間</a>
-    <div class="drop"><button type="button" aria-expanded="false">看診項目</button><div class="sub"><a href="../index.html#general">一般門診</a><a href="../index.html#chronic">慢性病追蹤</a><a href="../index.html#prevention">健檢與報告說明</a><a href="../index.html#vaccination">疫苗諮詢</a><a href="../index.html#lifestyle">體重與睡眠</a><a href="../index.html#integrated">多科用藥整理</a></div></div>
-    <div class="drop"><button type="button" aria-expanded="false">就診須知</button><div class="sub"><a href="../index.html#rules">掛號與費用</a><a href="slip.html">看診單</a><a href="clinic.html#faq">常見問題</a></div></div>
-    <div class="drop"><button type="button" aria-expanded="false">關於診所</button><div class="sub"><a href="clinic.html#doctors">醫師介紹</a><a href="clinic.html#visit">交通與停車</a></div></div>
+    <a href="schedule.html">門診時間</a>
+    <div class="drop"><button type="button" aria-expanded="false">看診項目</button><div class="sub"><a href="general.html">一般門診</a><a href="chronic.html">慢性病追蹤</a><a href="prevention.html">健檢與報告說明</a><a href="vaccination.html">疫苗諮詢</a><a href="lifestyle.html">體重與睡眠</a><a href="integrated.html">多科用藥整理</a></div></div>
+    <div class="drop"><button type="button" aria-expanded="false">就診須知</button><div class="sub"><a href="guide.html">掛號與費用</a><a href="slip.html" aria-current="page">看診單</a><a href="faq.html">常見問題</a></div></div>
+    <div class="drop"><button type="button" aria-expanded="false">關於診所</button><div class="sub"><a href="clinic.html">醫師介紹</a><a href="visit.html">交通與停車</a></div></div>
     <div class="drop"><button type="button" aria-expanded="false">健康衛教</button><div class="sub"><a href="health.html">全部文章</a><a href="health.html?category=預防保健">預防保健</a><a href="health.html?category=慢性病管理">慢性病管理</a><a href="health.html?category=生活健康">生活健康</a></div></div>
     <a class="go" href="appointment.html">線上預約</a>
   </nav>
+  <label class="scrim" for="menu" aria-hidden="true"></label>
 </div></header>
 <main id="main">
 <div class="title"><h1>看診單</h1></div>
 <div class="in slip">
-<p>看診前先寫好，進診間按「給醫師看」就會放大成整頁。內容只存在這台裝置，不會上傳，14 天後自動刪除。</p>
+<p>先寫好，進診間按「給醫師看」，字會放大。寫的東西只存在這台手機或電腦，14 天後會自己刪掉。</p>
 <button class="btn" type="button" id="open" hidden>打開我的看診單</button>
 <div class="tabs" role="group" aria-label="切換看診單"><button type="button" aria-pressed="true">給醫師</button><button type="button" aria-pressed="false">要帶的東西</button><button type="button" aria-pressed="false">傳給家人</button></div>
 <form class="sheet" id="s0" novalidate>
@@ -50,7 +53,7 @@
   <div>週一至週五 09:00–12:00、14:00–18:00<br>週六 14:00–18:00<br>週日及國定假日休診</div>
   <p>本網站為個人作品，診所、醫師、地址與電話皆為虛構，無法實際掛號。</p>
 </div></footer>
-<nav class="quick" aria-label="快捷功能"><a href="../index.html#schedule">門診時間</a><a href="appointment.html">預約</a><a href="slip.html">看診單</a><a href="tel:0223456789">打電話</a></nav>
+<nav class="quick" aria-label="快捷功能"><a href="schedule.html">門診時間</a><a href="appointment.html">預約</a><a href="slip.html">看診單</a><a href="tel:0223456789">打電話</a></nav>
 <dialog class="show" id="show" aria-labelledby="show-title"><div><header><h2 id="show-title">看診單</h2><form method="dialog"><button class="btn line">關閉</button></form></header><dl id="show-rows"></dl></div></dialog>
 <script src="../js/data.js"></script>
 <script src="../js/site.js"></script>
