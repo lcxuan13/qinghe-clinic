@@ -1,4 +1,4 @@
-﻿# 青禾家庭醫學科診所
+# 青禾家庭醫學科診所
 
 虛構的家醫科診所網站，個人作品。使用 HTML、CSS、JavaScript，沒有後端。
 
@@ -18,7 +18,8 @@
 ## 修改內容
 
 - `js/data.js`：醫師、班表、休診日、看診項目、文章
-- `index.html`、`pages/news.html`：公告和班表表格，改班表時要和 `js/data.js` 一起改
+- `pages/news*.html`：公告，首頁也有一份標題
+- `index.html`、`pages/schedule.html`：班表表格，改班表時要和 `js/data.js` 一起改
 - `css/site.css`：最上方是全站配色
 
 診所、醫師、地址與電話皆為虛構。
