@@ -34,7 +34,8 @@
       const cat = document.querySelector('[name=cat]:checked').value, term = $('search').value.trim().toLowerCase();
       const list = DATA.articles.filter(x => (cat === '全部' || x.category === cat) && `${x.title}${x.excerpt}${x.category}`.toLowerCase().includes(term));
       $('count').textContent = list.length ? `${list.length} 篇` : '沒有符合的文章，換個關鍵字試試。';
-      $('list').innerHTML = list.map(x => `<a href="health.html?slug=${x.slug}"><span>${esc(x.category)}</span><h2>${esc(x.title)}</h2><p>${esc(x.excerpt)}</p><span>${x.refs.length} 筆參考資料</span></a>`).join('');
+      document.querySelector('.arts').hidden = !list.length;
+      $('list').innerHTML = list.map(x => `<tr><td><h2><a href="health.html?slug=${x.slug}">${esc(x.title)}</a></h2><p>${esc(x.excerpt)}</p></td><td data-label="分類">${esc(x.category)}</td><td data-label="參考資料">${x.refs.length} 筆</td></tr>`).join('');
     };
     $('browse').addEventListener('input', draw);
     draw();

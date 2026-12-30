@@ -65,29 +65,48 @@ const Clinic = (() => {
     box.querySelector('strong').textContent = text;
     box.querySelector('span').textContent = more;
   }
+  // 門診時間頁與看診項目頁：接下來可以掛號的時段
+  document.querySelectorAll('[data-slots]').forEach(el => {
+    const service = el.dataset.service ? `service=${el.dataset.service}&` : '';
+    el.innerHTML = sessions(+el.dataset.slots).map(x => `<a href="appointment.html?${service}s=${x.key}"><b>${x.date}（${x.wd}）${x.half}</b>${x.doc}醫師</a>`).join('');
+  });
   return { esc, days, sessions, load, save, clear, rows };
 })();
 
-// 上方選單：電腦滑過或點擊展開細項，手機先開選單再點擊展開
+// 選單：手機側滑由 CSS 的 checkbox 控制，這裡只補鍵盤操作與電腦版點擊展開
 {
-  const nav = document.getElementById('nav'), burger = document.querySelector('.burger');
+  const nav = document.getElementById('nav'), menu = document.getElementById('menu');
   const drops = [...nav.querySelectorAll('.drop')];
   const set = (d, on) => { d.classList.toggle('open', on); d.querySelector('button').setAttribute('aria-expanded', on); };
   const closeAll = except => drops.forEach(d => d !== except && set(d, false));
-  const menu = on => { nav.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); if (!on) closeAll(); };
   drops.forEach(d => {
     d.querySelector('button').addEventListener('click', () => { closeAll(d); set(d, !d.classList.contains('open')); });
     d.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') closeAll(d); });
   });
-  burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
-  document.addEventListener('click', e => { if (!e.target.closest('.top')) menu(false); });
+  // 手機選單的細項一直展開，分組名稱不需要能按
+  const small = matchMedia('(max-width: 1000px)');
+  const fit = () => { drops.forEach(d => { d.querySelector('button').disabled = small.matches; }); if (!small.matches) menu.checked = false; };
+  small.addEventListener('change', fit); fit();
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { menu.checked = false; closeAll(); } });
+  document.addEventListener('click', e => { if (!e.target.closest('.drop')) closeAll(); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     const open = drops.find(d => d.classList.contains('open'));
-    if (open) { set(open, false); open.querySelector('button').focus(); } else if (nav.classList.contains('open')) { menu(false); burger.focus(); }
+    if (open) { set(open, false); open.querySelector('button').focus(); } else if (menu.checked) { menu.checked = false; menu.focus(); }
   });
+  // 從上一頁回來時，瀏覽器可能記得選單是開的
+  addEventListener('pageshow', () => { menu.checked = false; });
+  document.querySelectorAll('.sidebar a').forEach(l => { if (location.search && l.href === location.href.split('#')[0]) { document.querySelector('.sidebar [aria-current]')?.removeAttribute('aria-current'); l.setAttribute('aria-current', 'page'); } });
 }
+
+// 班表：手機先滑到今天；可以只看一位醫師
+document.querySelectorAll('.scroll').forEach(box => {
+  const today = box.querySelector('thead .is-today');
+  if (today) box.scrollLeft = today.offsetLeft - box.querySelector('th').offsetWidth;
+});
+document.getElementById('pick')?.addEventListener('change', e => {
+  document.querySelectorAll('.week td').forEach(td => td.classList.toggle('dim', !!e.target.value && !td.textContent.includes(e.target.value)));
+});
 
 // 跑馬燈暫停
 {
